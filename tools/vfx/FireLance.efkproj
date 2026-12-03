@@ -142,7 +142,7 @@
                   </Easing>
                 </ScalingValues>
                 <RendererCommonValues>
-                  <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Fire_Single.png</ColorTexture>
+                  <ColorTexture>fire-lance/Texture/Fire_Single.png</ColorTexture>
                   <AlphaBlend>2</AlphaBlend>
                   <FadeInType>1</FadeInType>
                   <FadeIn>
@@ -540,7 +540,7 @@
                   </PVA>
                 </ScalingValues>
                 <RendererCommonValues>
-                  <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Star.png</ColorTexture>
+                  <ColorTexture>fire-lance/Texture/Star.png</ColorTexture>
                   <AlphaBlend>2</AlphaBlend>
                   <FadeInType>1</FadeInType>
                   <FadeIn>
@@ -618,7 +618,7 @@
                   </Easing>
                 </ScalingValues>
                 <RendererCommonValues>
-                  <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Particle_Soft.png</ColorTexture>
+                  <ColorTexture>fire-lance/Texture/Particle_Soft.png</ColorTexture>
                   <AlphaBlend>2</AlphaBlend>
                   <FadeInType>1</FadeInType>
                   <FadeIn>
@@ -697,7 +697,7 @@
                   </Easing>
                 </ScalingValues>
                 <RendererCommonValues>
-                  <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Particle_Soft.png</ColorTexture>
+                  <ColorTexture>fire-lance/Texture/Particle_Soft.png</ColorTexture>
                   <AlphaBlend>2</AlphaBlend>
                   <FadeInType>1</FadeInType>
                   <FadeIn>
@@ -964,7 +964,7 @@
                           </Easing>
                         </ScalingValues>
                         <RendererCommonValues>
-                          <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Particle_Soft.png</ColorTexture>
+                          <ColorTexture>fire-lance/Texture/Particle_Soft.png</ColorTexture>
                           <AlphaBlend>2</AlphaBlend>
                           <FadeInType>1</FadeInType>
                           <FadeIn>
@@ -1083,7 +1083,7 @@
                           </Easing>
                         </ScalingValues>
                         <RendererCommonValues>
-                          <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Fire_Blur.png</ColorTexture>
+                          <ColorTexture>fire-lance/Texture/Fire_Blur.png</ColorTexture>
                           <AlphaBlend>2</AlphaBlend>
                           <FadeInType>1</FadeInType>
                           <FadeIn>
@@ -1216,7 +1216,7 @@
                           </Easing>
                         </ScalingValues>
                         <RendererCommonValues>
-                          <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Fire_Blur.png</ColorTexture>
+                          <ColorTexture>fire-lance/Texture/Fire_Blur.png</ColorTexture>
                           <AlphaBlend>2</AlphaBlend>
                           <FadeInType>1</FadeInType>
                           <FadeIn>
@@ -1352,7 +1352,7 @@
                           </Easing>
                         </ScalingValues>
                         <RendererCommonValues>
-                          <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Fire_Blur.png</ColorTexture>
+                          <ColorTexture>fire-lance/Texture/Fire_Blur.png</ColorTexture>
                           <AlphaBlend>2</AlphaBlend>
                           <FadeInType>1</FadeInType>
                           <FadeIn>
@@ -1491,7 +1491,7 @@
                           </Easing>
                         </ScalingValues>
                         <RendererCommonValues>
-                          <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Fire_Blur.png</ColorTexture>
+                          <ColorTexture>fire-lance/Texture/Fire_Blur.png</ColorTexture>
                           <AlphaBlend>2</AlphaBlend>
                           <FadeInType>1</FadeInType>
                           <FadeIn>
@@ -1645,7 +1645,7 @@
                   </Easing>
                 </ScalingValues>
                 <RendererCommonValues>
-                  <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Fire_Single.png</ColorTexture>
+                  <ColorTexture>fire-lance/Texture/Fire_Single.png</ColorTexture>
                   <AlphaBlend>2</AlphaBlend>
                   <FadeInType>1</FadeInType>
                   <FadeIn>
@@ -2076,7 +2076,7 @@
                   </Easing>
                 </ScalingValues>
                 <RendererCommonValues>
-                  <ColorTexture>../../client/public/vfx/effects/fire-lance/Texture/Fire_Single.png</ColorTexture>
+                  <ColorTexture>fire-lance/Texture/Fire_Single.png</ColorTexture>
                   <AlphaBlend>2</AlphaBlend>
                   <FadeInType>1</FadeInType>
                   <FadeIn>
