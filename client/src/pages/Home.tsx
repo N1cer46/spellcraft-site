@@ -11,6 +11,7 @@ import LearningPanel from "@/components/LearningPanel";
 import GrimoireEntry from "@/components/GrimoireEntry";
 import Grimoire from "@/components/Grimoire";
 import SpellCanvas from "@/components/SpellCanvas";
+import AtelierOrders from "@/components/AtelierOrders";
 import {
   byId,
   symbolImage,
@@ -45,7 +46,7 @@ export default function Home() {
       setEntryOpen(false);
       const key = location.hash.replace(/^#\//, "");
       setPage(
-        ["practice", "grimoire", "learning", "collection"].includes(key)
+        ["practice", "grimoire", "learning", "orders", "collection"].includes(key)
           ? key
           : "practice"
       );
@@ -55,8 +56,8 @@ export default function Home() {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
   useEffect(() => {
-    if (page !== "learning") return;
-    document.getElementById("learning-title")?.focus({ preventScroll: true });
+    if (page !== "learning" && page !== "orders") return;
+    document.getElementById(page === "orders" ? "orders-title" : "learning-title")?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [page]);
   const navigate = (key: string) => {
@@ -184,6 +185,7 @@ export default function Home() {
           ["practice", "Практика"],
           ["grimoire", "Гримуар"],
           ["learning", "Обучение"],
+          ["orders", "Поручения"],
           ["collection", "Моя коллекция"],
         ].map(([key, label]) => (
           <a
@@ -237,7 +239,7 @@ export default function Home() {
         </div>
       </section>
       <main
-        hidden={page === "learning"}
+        hidden={page === "learning" || page === "orders"}
         data-page={page}
         className="desk-layout"
         ref={deskRef}
@@ -400,6 +402,7 @@ export default function Home() {
           }}
         />
       </div>
+      {page === "orders" && <AtelierOrders drawingPreferences={drawingPreferences} />}
       <footer className="site-footer">
         <span>
           <Sparkles size={14} /> Рисуйте один символ за раз. Сложные глифы и

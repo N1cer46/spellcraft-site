@@ -8,10 +8,9 @@ import * as spellbook from '../client/src/data/spellbook';
 test('entry pagination stays in its category, stops at boundaries and has only one return button',()=>{
  const jsx=(type:unknown,props:any)=>({type,props});
  const modules:any={
-  react:{useState:(value:unknown)=>[value,()=>{}],useRef:()=>({current:null}),useEffect:()=>{}},
+  react:{useRef:()=>({current:null}),useEffect:()=>{}},
   'react/jsx-runtime':{jsx,jsxs:jsx},'lucide-react':{},
   '@/data/spellbook':{...spellbook,symbolImage:()=>'/symbol.svg'},
-  '@/data/reference-templates':{},
   '@/data/grimoire-lore':{grimoireFieldNotes,grimoireLore},
  };
  const source=ts.transpileModule(readFileSync('client/src/components/GrimoireEntry.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX,target:ts.ScriptTarget.ES2022}}).outputText;
@@ -31,6 +30,9 @@ test('entry pagination stays in its category, stops at boundaries and has only o
   for(const index of [0,1,entries.length-1]){
    const tree=render(index);
    const all=nodes(tree);
+   assert.ok(!all.some(n=>n.type==='summary' && n.props.children==='Справка по рисованию'));
+   const lore=all.find(n=>n.props?.['aria-labelledby']==='entry-lore-title');
+   assert.equal(nodes(lore).find(n=>n.type==='p')?.props.children,grimoireLore[entries[index].id]);
    const back=all.filter(n=>n.props?.className==='entry-back');
    assert.equal(back.length,1);
    back[0].props.onClick();
@@ -49,6 +51,8 @@ test('each catalogue entry has its own lore',()=>{
  const ids=[...spellbook.allSymbols,...spellbook.spellRecipes].map(entry=>entry.id);
  assert.deepEqual(Object.keys(grimoireLore).sort(),ids.sort());
  assert.equal(new Set(Object.values(grimoireLore)).size,ids.length);
+ const sentences=new Intl.Segmenter('ru',{granularity:'sentence'});
+ for(const id of ids) assert.ok([...sentences.segment(grimoireLore[id]!)].length>=4,id);
  assert.deepEqual(Object.keys(grimoireFieldNotes).sort(),ids);
  assert.ok(Object.values(grimoireFieldNotes).every(notes=>notes?.length===2 && notes.every(note=>note.trim())));
 });

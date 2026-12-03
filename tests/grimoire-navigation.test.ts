@@ -38,6 +38,7 @@ test("grimoire replaces both working panels and returns without unmounting the d
     "react/jsx-runtime": { jsx, jsxs: jsx },
     "lucide-react": {},
     "@/components/SpellCanvas": { default: Canvas },
+    "@/components/AtelierOrders": { default: () => null },
     "@/components/Grimoire": { default: Grimoire },
     "@/components/GrimoireEntry": { default: Entry },
     "@/data/spellbook": { ...spellbook, symbolImage: () => "/symbol.svg" },

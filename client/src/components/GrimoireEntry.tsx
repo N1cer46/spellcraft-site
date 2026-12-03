@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   byId,
@@ -10,7 +10,6 @@ import {
   type SymbolDefinition,
 } from "@/data/spellbook";
 import { grimoireFieldNotes, grimoireLore } from "@/data/grimoire-lore";
-import { loadReferenceTemplates } from "@/data/reference-templates";
 
 type Props = {
   backLabel?: string;
@@ -33,24 +32,6 @@ export default function GrimoireEntry({
   backLabel = "К рисованию",
 }: Props) {
   const ref = useRef<HTMLElement>(null);
-  const [available, setAvailable] = useState<Set<string> | null>(null);
-  const [loadFailed, setLoadFailed] = useState(false);
-  useEffect(() => {
-    let alive = true;
-    loadReferenceTemplates()
-      .then(data => {
-        if (alive)
-          setAvailable(
-            new Set(Object.keys(data).filter(id => data[id].length))
-          );
-      })
-      .catch(() => {
-        if (alive) setLoadFailed(true);
-      });
-    return () => {
-      alive = false;
-    };
-  }, []);
   useEffect(() => {
     ref.current?.focus({ preventScroll: true });
     ref.current?.scrollIntoView({ block: "start", behavior: "instant" });
@@ -85,7 +66,6 @@ export default function GrimoireEntry({
       )
     : [];
   const fieldNotes = grimoireFieldNotes[entry.id];
-  const missing = available ? parts.filter(p => !available.has(p.id)) : [];
   return (
     <article
       className="grimoire-entry"
@@ -134,6 +114,7 @@ export default function GrimoireEntry({
         {recipe?.custom && parts.length > 1 && (
           <p>Характер заклинания определяют указатели {parts.slice(1).map(part => `«${part.name}»`).join(", ")}.</p>
         )}
+        {recipe?.custom && <p>{recipe.description}</p>}
       </section>
       {fieldNotes && (
         <div className="entry-columns">
@@ -202,26 +183,6 @@ export default function GrimoireEntry({
           )}
         </section>
       )}
-      <details className="entry-related" key={entry.id}>
-        <summary>Справка по рисованию</summary>
-        <p>
-          {recipe
-            ? "Поместите глиф в центр, добавьте указатели на четырёх сторонах и дождитесь распознавания. Обведите все символы одним замкнутым кругом, чтобы завершить сигил."
-            : symbol?.kind === "sigil"
-              ? "Рисуйте глиф в центре листа, сохраняя пропорции и ориентацию изображения."
-              : "Рисуйте указатель с одной из четырёх сторон глифа. Сохраняйте ориентацию изображения и оставляйте промежуток между символами."}
-        </p>
-        {recipe?.custom && <p>{recipe.description}</p>}
-        <p className="entry-status" role="status">
-          {loadFailed
-            ? "Не удалось проверить наличие образцов."
-            : !available
-              ? "Проверяем наличие образцов…"
-              : missing.length
-                ? `Нет образцов распознавания для: ${missing.map(part => part.name).join(", ")}.`
-                : "Образцы распознавания доступны."}
-        </p>
-      </details>
       <nav className="entry-pagination" aria-label="Перелистывание гримуара">
         <button
           type="button"

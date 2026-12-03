@@ -7,6 +7,7 @@ import * as spellbook from "../client/src/data/spellbook";
 import * as masteryRewards from "../client/src/lib/mastery-rewards";
 import * as engine from "../client/src/lib/spell-engine";
 import { setReferenceTemplatesForTests } from "../client/src/data/reference-templates";
+import { atelierOrders, solvesOrder } from "../client/src/data/atelier-orders";
 
 // Execute the real component handlers with a small hook/DOM harness; no duplicate recognition logic.
 function canvasHarness(
@@ -256,7 +257,13 @@ test("two symbols drawn while references load both receive a reading", async () 
 
 test("complete fire spell assembles through the actual canvas handlers and activates on a circle", async () => {
   setReferenceTemplatesForTests(templates);
-  const harness = canvasHarness();
+  const campfire = atelierOrders[0];
+  const applied: string[] = [];
+  const harness = canvasHarness(undefined, {
+    onSpellCast(spell: spellbook.SpellRecipe) {
+      if (solvesOrder(campfire, spell.id)) applied.push(spell.id);
+    },
+  });
   for (const [id, cx, cy] of [
     ["sigil_fire", 360, 360],
     ["mark_column", 360, 160],
@@ -283,6 +290,7 @@ test("complete fire spell assembles through the actual canvas handlers and activ
     return [node.props?.children].flat(Infinity).map(recipe).find(Boolean);
   }
   assert.equal(recipe(harness.find("section"))?.id, "fire-column");
+  assert.deepEqual(applied, ["fire-column"]);
   assert.equal(harness.find("canvas").props.style.visibility, "hidden");
   harness.click("Стереть всё");
   assert.equal(harness.find("canvas").props.style.visibility, "visible");
